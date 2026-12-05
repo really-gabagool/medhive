@@ -1,0 +1,19 @@
+{{define "title"}}Employee Portal Sign In | {{.Org.Name}}{{end}}
+{{define "content"}}
+<section class="authwrap">
+  <div class="auth">
+    <div class="authhead">{{template "logo" .}}<div><strong>{{.Org.Name}}</strong><br><span class="muted">Employee Portal</span></div></div>
+    {{if .Msg}}<div class="err">{{.Msg}}</div>{{end}}
+    {{if .Locked}}<p>For assistance, contact the IT Service Desk at {{.Org.Phone}}, option 4.</p>{{else}}
+    <form method="post" action="/employee/login" autocomplete="off">
+      <input type="hidden" name="csrf_token" value="{{.CSRF}}">
+      <label>Username or email<input name="username" required value="{{.User}}"></label>
+      <label>Password<input name="password" type="password" required></label>
+      <button class="btn full" type="submit">Sign in</button>
+    </form>
+    <p class="small"><a href="/employee/forgot">Forgot your password?</a></p>
+    {{end}}
+    <p class="small muted">Authorized users only. Activity on this system is monitored. Do not enter real personal or account information; see <a href="/legal">Legal &amp; Privacy</a>.</p>
+  </div>
+</section>
+{{end}}
